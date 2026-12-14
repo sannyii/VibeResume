@@ -59,6 +59,8 @@ export async function renderHtmlToPdfBuffer(htmlString) {
         `--user-data-dir=${path.join(tmpDir, 'profile')}`,
         '--disable-gpu',
         '--no-sandbox',
+        '--disable-file-access-from-files',
+        '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1',
         '--no-pdf-header-footer',
         `--print-to-pdf=${pdfPath}`,
         fileUrl

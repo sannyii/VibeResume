@@ -72,6 +72,62 @@ function extractJsonObject(rawText) {
   }
 }
 
+const ALLOWED_PUBLIC_AI_HOSTS = new Set([
+  'generativelanguage.googleapis.com',
+  'api.deepseek.com',
+  'api.openai.com',
+  'openrouter.ai',
+  'api.x.ai',
+  'api.anthropic.com',
+  'dashscope.aliyuncs.com',
+  'api.moonshot.cn',
+  'open.bigmodel.cn',
+  'api.siliconflow.cn',
+  'api.groq.com',
+  'api.together.xyz',
+  'api.mistral.ai'
+]);
+
+function validateSafeAiBaseUrl(rawBaseUrl, allowLocalLoopback = false) {
+  let parsed;
+  try {
+    parsed = new URL(rawBaseUrl);
+  } catch {
+    throw new Error('无效的 AI Base URL 格式');
+  }
+
+  if (parsed.username || parsed.password) {
+    throw new Error('安全拦截：Base URL 不允许包含认证凭据');
+  }
+
+  const host = parsed.hostname.toLowerCase();
+  const isLoopback = host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
+
+  if (allowLocalLoopback && isLoopback && (parsed.protocol === 'http:' || parsed.protocol === 'https:')) {
+    return parsed.toString().replace(/\/+$/, '');
+  }
+
+  if (parsed.protocol !== 'https:') {
+    throw new Error('安全策略拦截：公网模式下 AI 接口必须使用 HTTPS 加密协议');
+  }
+  if (parsed.port && parsed.port !== '443') {
+    throw new Error('安全策略拦截：公网模式下仅允许标准 443 HTTPS 端口');
+  }
+
+  const extraHosts = String(process.env.EXTRA_ALLOWED_AI_HOSTS || '')
+    .split(',')
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean);
+  const allowed = ALLOWED_PUBLIC_AI_HOSTS.has(host) || extraHosts.includes(host);
+  if (!allowed) {
+    throw new Error(
+      `安全策略拦截：当前公网服务仅允许主流官方大模型域名 (${host} 未在白名单内)；如需自定义网关请在纯前端静态模式或本机运行。`
+    );
+  }
+
+  return parsed.toString().replace(/\/+$/, '');
+}
+
 async function callJsonLlm({ systemPrompt, userPrompt, aiConfig = {}, temperature = 0.35 }) {
   const allowEnv = aiConfig.allowEnvFallback !== false;
   const provider = (aiConfig.provider || (allowEnv ? process.env.AI_PROVIDER : '') || 'gemini').toLowerCase();
@@ -79,6 +135,9 @@ async function callJsonLlm({ systemPrompt, userPrompt, aiConfig = {}, temperatur
   if (provider === 'gemini') {
     const apiKey = (aiConfig.apiKey || (allowEnv ? process.env.GEMINI_API_KEY : '') || '').trim();
     const model = (aiConfig.model || (allowEnv ? process.env.GEMINI_MODEL : '') || 'gemini-2.5-flash').trim();
+    if (!/^[A-Za-z0-9._-]{2,64}$/.test(model)) {
+      throw new Error('无效的 Gemini 模型名称格式');
+    }
     if (!apiKey) {
       throw new Error('MISSING_API_KEY: 未配置 GEMINI_API_KEY。请在右上角「⚙ AI 设置」填入你的 API Key（仅保存在本地浏览器）。');
     }
@@ -86,6 +145,8 @@ async function callJsonLlm({ systemPrompt, userPrompt, aiConfig = {}, temperatur
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
     const resp = await fetch(url, {
       method: 'POST',
+      redirect: 'error',
+      signal: AbortSignal.timeout(45000),
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: systemPrompt }] },
@@ -107,14 +168,15 @@ async function callJsonLlm({ systemPrompt, userPrompt, aiConfig = {}, temperatur
     return extractJsonObject(rawContent);
   }
 
-  // OpenAI-compatible provider (DeepSeek / OpenAI / xAI / OpenRouter / Ollama)
-  const baseUrl = (aiConfig.baseUrl || (allowEnv ? process.env.OPENAI_BASE_URL : '') || 'https://api.deepseek.com/v1').replace(/\/+$/, '');
+  // OpenAI-compatible provider (DeepSeek / OpenAI / xAI / OpenRouter / local Ollama when allowEnv=true)
+  const rawBaseUrl = (aiConfig.baseUrl || (allowEnv ? process.env.OPENAI_BASE_URL : '') || 'https://api.deepseek.com/v1').replace(/\/+$/, '');
+  const baseUrl = validateSafeAiBaseUrl(rawBaseUrl, allowEnv);
   const apiKey = (aiConfig.apiKey || (allowEnv ? process.env.OPENAI_API_KEY : '') || '').trim();
   const model = (aiConfig.model || (allowEnv ? process.env.OPENAI_MODEL : '') || 'deepseek-chat').trim();
 
   const isLocalOllama = allowEnv && /localhost|127\.0\.0\.1/.test(baseUrl);
   if (!apiKey && !isLocalOllama) {
-    throw new Error('MISSING_API_KEY: 未配置 API Key。请在右上角「⚙ AI 设置」填入 Key，或将接口地址设为本地免费 Ollama (http://127.0.0.1:11434/v1)。');
+    throw new Error('MISSING_API_KEY: 未配置 API Key。请在右上角「⚙ AI 设置」填入 Key。');
   }
 
   const headers = { 'Content-Type': 'application/json' };
@@ -122,6 +184,8 @@ async function callJsonLlm({ systemPrompt, userPrompt, aiConfig = {}, temperatur
 
   const resp = await fetch(`${baseUrl}/chat/completions`, {
     method: 'POST',
+    redirect: 'error',
+    signal: AbortSignal.timeout(45000),
     headers,
     body: JSON.stringify({
       model,

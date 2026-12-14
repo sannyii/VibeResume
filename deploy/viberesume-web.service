@@ -1,0 +1,25 @@
+[Unit]
+Description=VibeResume SANNYII Sub-Site Production Server (viberesume.sannyii.com)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/opc/VibeResume
+Environment=NODE_ENV=production
+Environment=PUBLIC_WEB_MODE=1
+Environment=HOST=127.0.0.1
+Environment=PORT=3721
+Environment=RATE_LIMIT_PER_MIN=25
+ExecStart=/usr/bin/node /home/opc/VibeResume/server/index.mjs
+Restart=always
+RestartSec=3
+MemoryMax=256M
+CPUQuota=50%
+NoNewPrivileges=true
+PrivateTmp=true
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

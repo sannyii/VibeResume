@@ -59,22 +59,65 @@ function isLocalLoopbackRequest(req) {
   return isLoopbackIp && isLocalHost;
 }
 
+const SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()'
+};
+
+// Bounded sliding-window per-IP rate limiter for API mutations (protects CPU/RAM on shared servers)
+const RATE_WINDOW_MS = 60_000;
+const RATE_MAX_POSTS_PER_MIN = Number(process.env.RATE_LIMIT_PER_MIN || 25);
+const rateBuckets = new Map();
+
+function getClientIp(req) {
+  const cfIp = req.headers['cf-connecting-ip'];
+  if (typeof cfIp === 'string' && cfIp.trim()) return cfIp.trim();
+  const xff = req.headers['x-forwarded-for'];
+  if (typeof xff === 'string' && xff.trim()) {
+    const parts = xff.split(',').map((s) => s.trim()).filter(Boolean);
+    if (parts.length) return parts[0];
+  }
+  return req.socket?.remoteAddress || 'unknown';
+}
+
+function checkRateLimit(req) {
+  const now = Date.now();
+  if (rateBuckets.size > 2000) {
+    for (const [k, v] of rateBuckets) {
+      if (now - v.start > RATE_WINDOW_MS) rateBuckets.delete(k);
+    }
+  }
+  const ip = getClientIp(req);
+  const entry = rateBuckets.get(ip);
+  if (!entry || now - entry.start > RATE_WINDOW_MS) {
+    rateBuckets.set(ip, { start: now, count: 1 });
+    return true;
+  }
+  entry.count += 1;
+  return entry.count <= RATE_MAX_POSTS_PER_MIN;
+}
+
 function sendJson(res, statusCode, payload) {
   const body = JSON.stringify(payload);
   res.writeHead(statusCode, {
+    ...SECURITY_HEADERS,
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store'
   });
   res.end(body);
 }
 
-async function readJsonBody(req, maxBytes = 15 * 1024 * 1024) {
+const IS_PUBLIC_MODE = process.env.PUBLIC_WEB_MODE === '1';
+
+async function readJsonBody(req, maxBytes = IS_PUBLIC_MODE ? 6 * 1024 * 1024 : 15 * 1024 * 1024) {
   const chunks = [];
   let total = 0;
   for await (const chunk of req) {
     total += chunk.length;
     if (total > maxBytes) {
-      throw new Error('请求体超出大小限制 (15MB)');
+      throw new Error(`请求体超出安全大小限制 (${Math.round(maxBytes / 1024 / 1024)}MB)`);
     }
     chunks.push(chunk);
   }
@@ -96,6 +139,10 @@ const server = http.createServer(async (req, res) => {
   try {
     const urlObj = new URL(req.url || '/', `http://${req.headers.host || '127.0.0.1'}`);
     const pathname = urlObj.pathname;
+
+    if (pathname.startsWith('/api/') && req.method === 'POST' && !checkRateLimit(req)) {
+      return sendJson(res, 429, { ok: false, error: '请求过于频繁，请稍后再试 (Rate limit exceeded)' });
+    }
 
     // API Routes
     if (pathname === '/api/health' && req.method === 'GET') {
@@ -145,8 +192,12 @@ const server = http.createServer(async (req, res) => {
       if (!body.base64) {
         return sendJson(res, 400, { ok: false, error: '缺少上传文件内容' });
       }
+      const fname = String(body.filename || 'resume.txt');
+      if (!/\.(pdf|docx|md|txt|json)$/i.test(fname)) {
+        return sendJson(res, 400, { ok: false, error: '仅支持解析 .pdf / .docx / .md / .txt / .json 简历文件' });
+      }
       const buffer = Buffer.from(body.base64, 'base64');
-      const text = await extractResumeTextFromBuffer(buffer, body.filename || 'resume.txt');
+      const text = await extractResumeTextFromBuffer(buffer, fname);
       return sendJson(res, 200, {
         ok: true,
         filename: body.filename,
@@ -199,14 +250,18 @@ const server = http.createServer(async (req, res) => {
 
     if (pathname === '/api/export-pdf' && req.method === 'POST') {
       const body = await readJsonBody(req);
-      const templateId = body.templateId || '01_modern_blue';
-      const html = body.html || renderResumeHtml(body.resumeData || {}, templateId);
+      const validTpl = TEMPLATES.some((t) => t.id === body.templateId)
+        ? body.templateId
+        : '01_modern_blue';
+      // Security: Always render HTML server-side via escapeHtml-protected templates; never execute raw client HTML in Headless Chrome
+      const html = renderResumeHtml(body.resumeData || {}, validTpl);
       const pdfBuffer = await renderHtmlToPdfBuffer(html);
 
       const safeName = encodeURIComponent(
-        `${body.resumeData?.basics?.name || 'VibeResume'}_${templateId}.pdf`
+        `${String(body.resumeData?.basics?.name || 'VibeResume').slice(0, 40)}_${validTpl}.pdf`
       );
       res.writeHead(200, {
+        ...SECURITY_HEADERS,
         'Content-Type': 'application/pdf',
         'Content-Disposition': `attachment; filename="resume.pdf"; filename*=UTF-8''${safeName}`,
         'Content-Length': pdfBuffer.length
@@ -236,8 +291,9 @@ const server = http.createServer(async (req, res) => {
     const ext = path.extname(safeTarget).toLowerCase();
     const content = await fs.readFile(safeTarget);
     res.writeHead(200, {
+      ...SECURITY_HEADERS,
       'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
-      'Cache-Control': 'no-cache'
+      'Cache-Control': ext === '.woff2' ? 'public, max-age=31536000, immutable' : 'no-cache'
     });
     return res.end(content);
   } catch (err) {
@@ -245,6 +301,9 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 500, { ok: false, error: err.message || '服务器内部错误' });
   }
 });
+
+server.requestTimeout = 50_000;
+server.headersTimeout = 15_000;
 
 const PORT = Number(process.env.PORT || 3721);
 const HOST = process.env.HOST || '127.0.0.1';
