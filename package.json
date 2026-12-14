@@ -1,0 +1,24 @@
+{
+  "name": "viberesume",
+  "version": "0.1.0",
+  "description": "Living single-page A4 AI resume engine for Vibe Coders — scan local project directories safely, merge with your old resume, and export vector A4 PDFs across 5 flagship typographic templates.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node server/index.mjs",
+    "dev": "node --watch server/index.mjs",
+    "cli": "node cli.mjs"
+  },
+  "keywords": [
+    "resume",
+    "vibe-coding",
+    "ai-resume",
+    "a4-pdf",
+    "developer-tools",
+    "latex-resume"
+  ],
+  "dependencies": {
+    "mammoth": "^1.8.0",
+    "unpdf": "^0.12.1"
+  }
+}

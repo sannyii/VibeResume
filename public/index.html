@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VibeResume · SANNYII STUDIO — 代码目录直出单页 A4 活简历引擎 (viberesume.sannyii.com)</title>
+  <meta
+    name="description"
+    content="SANNYII.COM 官方子网站 (viberesume.sannyii.com) — 专为 Vibe Coder 打造的开源活简历引擎：零密钥只读扫描本地 ~/Projects 代码目录，融合旧简历 30 秒生成 5 套严格单页、满版自适应的矢量 A4 简历。"
+  />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preload" href="./fonts/MonaSans-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./fonts/Brier-Bold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./landing.css" />
+</head>
+<body>
+  <!-- SANNYII Signature Neon-Lime Curtain Wipe -->
+  <div class="sannyii-curtain" id="sannyii-curtain" aria-hidden="true">
+    <div class="curtain-emblem">
+      <svg class="curtain-hex" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14 20 L32 10 L50 20 L50 44 L32 54 L14 44 Z" stroke="currentColor" stroke-width="2.6"/>
+        <circle cx="32" cy="32" r="5.5" fill="currentColor"/>
+      </svg>
+      <div class="curtain-wordmark">
+        <span class="cw-serif">Vibe</span>
+        <span class="cw-sans">RESUME</span>
+      </div>
+    </div>
+    <div class="curtain-caption">VIBERESUME.SANNYII.COM · CARBON 06 × SILICON 14</div>
+  </div>
+
+  <!-- Global Sticky SANNYII Sub-Site Navigation -->
+  <header class="ln-nav" id="ln-nav">
+    <div class="ln-nav-inner">
+      <div class="ln-brand">
+        <a href="https://sannyii.com" target="_blank" rel="noopener" class="ln-hex" title="访问 SANNYII.COM 母舰主站">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 21 L32 12 L48 21 L48 43 L32 52 L16 43 Z" fill="rgba(210,255,0,0.1)" stroke="#d2ff00" stroke-width="3"/>
+            <circle cx="32" cy="32" r="5.5" fill="#d2ff00"/>
+          </svg>
+        </a>
+        <div class="ln-wordmark">
+          <a href="#" class="ln-wm-top">
+            <span class="wm-serif">Vibe</span>
+            <span class="wm-sans">RESUME</span>
+          </a>
+          <div class="ln-wm-sub">
+            <span class="sub-domain">VIBERESUME.SANNYII.COM</span>
+            <a href="https://sannyii.com" target="_blank" rel="noopener" class="sub-parent">← SANNYII.COM 主站 ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <nav class="ln-anchors" aria-label="Section Navigation">
+        <a href="#pipeline"><span class="idx">01</span> <span data-i18n="navPipeline">工作原理</span></a>
+        <a href="#templates"><span class="idx">02</span> <span data-i18n="navTemplates">5 套旗舰 A4</span></a>
+        <a href="#security"><span class="idx">03</span> <span data-i18n="navSecurity">零密钥安全舱</span></a>
+        <a href="#cli"><span class="idx">04</span> <span data-i18n="navCli">免 Key &amp; CLI</span></a>
+      </nav>
+
+      <div class="ln-actions">
+        <button type="button" class="btn-outline-pill" id="btn-page-lang">EN / 中</button>
+        <a href="./studio.html" class="btn-lime-cta" data-studio-link="./studio.html">
+          <span data-i18n="navLaunch">进入 A4 工作台</span>
+          <span class="cta-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       ACT 1: HERO & 5-SHEET FANNED LIVE A4 DECK (Dark Olive Topographic)
+       ======================================================================== -->
+  <section class="hero-stage topo-dark">
+    <!-- Subtle Background Kinetic Watermark -->
+    <div class="hero-bg-marquee" aria-hidden="true">
+      <div class="hbm-row is-serif">Carbon Resume × Silicon Codebase · Carbon Resume × Silicon Codebase · </div>
+      <div class="hbm-row is-sans">VIBERESUME.SANNYII.COM · LIVING SINGLE-PAGE A4 · VIBERESUME.SANNYII.COM · </div>
+    </div>
+
+    <div class="hero-grid">
+      <!-- Left Editorial Manifesto -->
+      <div class="hero-copy">
+        <div class="eyebrow-pill">
+          <span class="pulse-dot"></span>
+          <span data-i18n="heroBadge">SANNYII.COM OFFICIAL SUB-SITE · 100% MIT OPEN SOURCE</span>
+        </div>
+
+        <h1 class="hero-headline">
+          <span class="hh-row">
+            <span class="hh-sans" data-i18n="h1Line1A">YOUR</span>
+            <span class="hh-serif" data-i18n="h1Line1B">Projects</span>
+          </span>
+          <span class="hh-row">
+            <span class="hh-sans" data-i18n="h1Line2">FOLDER IS YOUR</span>
+          </span>
+          <span class="hh-row">
+            <span class="hh-serif" data-i18n="h1Line3A">Living A4</span>
+            <span class="hh-cn" data-i18n="h1Line3B">活简历。</span>
+          </span>
+        </h1>
+
+        <p class="hero-desc" data-i18n="heroDesc">
+          在 <strong>Vibe Coding</strong> 时代，你两个月就能在本地搓出十几个真实产品，但简历还停留在一年前。别再手填 30 个表单框——指向本地 <code>~/Projects</code> 目录 + 丢入旧简历，物理级隔离 <code>.env</code> 与私钥，30 秒生成<strong>严锁单页、满版自适应的矢量 A4 简历</strong>。
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="./studio.html" class="btn-lime-xl" data-studio-link="./studio.html">
+            <span data-i18n="heroPrimaryCta">立即启动 A4 工作台</span>
+            <span class="cta-arrow">→</span>
+          </a>
+          <a href="#templates" class="btn-olive-xl">
+            <span data-i18n="heroSecondaryCta">浏览 5 套满版模板 ↘</span>
+          </a>
+        </div>
+
+        <!-- Chamfered SVG 4-Metric Telemetry Box -->
+        <div class="hero-hud">
+          <svg class="hero-hud-svg" viewBox="0 0 560 88" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 1H385L402 15H550C555 15 559 19 559 24V78C559 83 555 87 550 87H10C5 87 1 83 1 78V10C1 5 5 1 10 1Z" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <span class="hud-tag">TELEMETRY // ENGINE SPECS</span>
+          <div class="hero-hud-grid">
+            <div class="hh-stat">
+              <div class="num">05 <small>FREE</small></div>
+              <div class="lbl" data-i18n="stat1">旗舰单页 A4 模板</div>
+            </div>
+            <div class="hh-stat">
+              <div class="num is-lime">0.0%</div>
+              <div class="lbl" data-i18n="stat2">.env / 私钥读取率</div>
+            </div>
+            <div class="hh-stat">
+              <div class="num">210<small>×297</small></div>
+              <div class="lbl" data-i18n="stat3">fitA4 双向满版锁死</div>
+            </div>
+            <div class="hh-stat">
+              <div class="num is-serif">Zh⇄En</div>
+              <div class="lbl" data-i18n="stat4">硅谷/学术英文秒切</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right 5-Sheet Fanned Live A4 Deck (Sannyii_Web Fanned Card Signature) -->
+      <div class="hero-deck-stage">
+        <div class="fanned-deck" id="fanned-deck" aria-label="5 Flagship A4 Resume Archetypes"></div>
+
+        <div class="deck-toolbar">
+          <div class="deck-lang-toggle" id="deck-lang-toggle">
+            <button type="button" class="dlt-btn active" data-r-lang="zh">🇨🇳 中文简历实拍</button>
+            <button type="button" class="dlt-btn" data-r-lang="en">🇬🇧 Silicon Valley EN</button>
+          </div>
+          <span class="deck-hint" data-i18n="deckHint">悬停抽卡检视 · 点击任意模板直接进入工作台 →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Bleed Electric Neon-Lime Kinetic Ticker -->
+  <div class="lime-marquee" aria-hidden="true">
+    <div class="lime-marquee-track">
+      <span>ZERO-SECRET DIRECTORY PROBE</span><i>✦</i>
+      <span class="is-serif">Carbon 06 × Silicon 14</span><i>✦</i>
+      <span>5 ADAPTIVE FULL-BLEED A4 ARCHETYPES</span><i>✦</i>
+      <span class="is-serif">1-Click Silicon Valley English</span><i>✦</i>
+      <span>HEADLESS CHROMIUM VECTOR PDF</span><i>✦</i>
+      <span class="is-serif">100% Free &amp; MIT Open Source</span><i>✦</i>
+      <span>ZERO-SECRET DIRECTORY PROBE</span><i>✦</i>
+      <span class="is-serif">Carbon 06 × Silicon 14</span><i>✦</i>
+      <span>5 ADAPTIVE FULL-BLEED A4 ARCHETYPES</span><i>✦</i>
+      <span class="is-serif">1-Click Silicon Valley English</span><i>✦</i>
+      <span>HEADLESS CHROMIUM VECTOR PDF</span><i>✦</i>
+      <span class="is-serif">100% Free &amp; MIT Open Source</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       ACT 2: WORKFLOW & 30-SECOND PIPELINE (Warm Cream Editorial Contrast)
+       ======================================================================== -->
+  <section class="pipeline-sec topo-light" id="pipeline">
+    <div class="sec-container">
+      <div class="split-header">
+        <div class="sh-stack">
+          <span class="sh-eyebrow-dark">01 // ARCHITECTURE &amp; WORKFLOW</span>
+          <span class="sh-big-sans" data-i18n="pipeSans">CODEBASE TO</span>
+          <span class="sh-big-serif" data-i18n="pipeSerif">Vector A4.</span>
+        </div>
+        <div class="sh-copy-box">
+          <p class="sh-copy-main" data-i18n="pipeLead">
+            传统简历工具逼着你手填 30 个零散输入框，多写两行掉到第 2 页留大片空白，少写两行底部又空出一截。<strong>VibeResume</strong> 把「本地代码目录 + 旧简历底座」直接编译为严丝合缝的 1 页 A4 印刷级作品。
+          </p>
+        </div>
+      </div>
+
+      <div class="step-cards-grid">
+        <!-- Step 01 -->
+        <article class="chamfer-step-card">
+          <svg class="csc-border" viewBox="0 0 400 300" fill="none" preserveAspectRatio="none">
+            <path d="M10 1H280L298 18H390C395 18 399 22 399 27V290C399 295 395 299 390 299H10C5 299 1 295 1 290V10C1 5 5 1 10 1Z" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <div class="csc-top">
+            <span class="csc-num">01</span>
+            <span class="csc-tag">ZERO-SECRET PROBE</span>
+          </div>
+          <h3 class="csc-title" data-i18n="s1Title">只读扫描本地 ~/Projects</h3>
+          <p class="csc-body" data-i18n="s1Body">
+            自动识别一级工程与二级分类目录（Web、Agent、插件、小程序、iOS <code>.xcodeproj</code>），仅提取 <code>README</code> 与包配置架构元数据；通过 <code>git remote</code> 自动识别并剔除第三方克隆仓库与空目录。
+          </p>
+          <div class="csc-foot">LOCAL NODE &amp; BROWSER SANDBOX</div>
+        </article>
+
+        <!-- Step 02 -->
+        <article class="chamfer-step-card">
+          <svg class="csc-border" viewBox="0 0 400 300" fill="none" preserveAspectRatio="none">
+            <path d="M10 1H280L298 18H390C395 18 399 22 399 27V290C399 295 395 299 390 299H10C5 299 1 295 1 290V10C1 5 5 1 10 1Z" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <div class="csc-top">
+            <span class="csc-num">02</span>
+            <span class="csc-tag">DUAL FUSION + BILINGUAL</span>
+          </div>
+          <h3 class="csc-title" data-i18n="s2Title">免 Key 合成 × AI 双语重塑</h3>
+          <p class="csc-body" data-i18n="s2Body">
+            丢入旧版 PDF / Word <code>.docx</code> / Markdown 简历保留真实学历与过往履历。既支持<strong>零 API Key 毫秒级合成</strong>，也支持接入 Gemini / DeepSeek / OpenAI / 本地免费 Ollama 深度提炼量化话术并一键转化为地道硅谷英文版。
+          </p>
+          <div class="csc-foot">ZERO-KEY OFFLINE OR BYOK LLM</div>
+        </article>
+
+        <!-- Step 03 -->
+        <article class="chamfer-step-card">
+          <svg class="csc-border" viewBox="0 0 400 300" fill="none" preserveAspectRatio="none">
+            <path d="M10 1H280L298 18H390C395 18 399 22 399 27V290C399 295 395 299 390 299H10C5 299 1 295 1 290V10C1 5 5 1 10 1Z" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <div class="csc-top">
+            <span class="csc-num">03</span>
+            <span class="csc-tag">FITA4 VECTOR ENGINE</span>
+          </div>
+          <h3 class="csc-title" data-i18n="s3Title">双向满版锁死 1 页矢量 PDF</h3>
+          <p class="csc-body" data-i18n="s3Body">
+            每套模板内置 <code>fitA4()</code> 双向几何自校准脚本：内容偏少时自动舒展模块呼吸感，内容增多时平滑微调行距与字号系数，配合无头 Chromium 直出 100% 矢量可复制、ATS 零乱码的单页 A4 PDF。
+          </p>
+          <div class="csc-foot">STRICT 210×297MM 1-PAGE GUARANTEE</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       ACT 3: INTERACTIVE 5-TEMPLATE FULL-SHEET SHOWCASE GALLERY
+       ======================================================================== -->
+  <section class="gallery-sec" id="templates">
+    <div class="sec-container">
+      <div class="gallery-header">
+        <div>
+          <span class="text-eyebrow">02 // 5 FLAGSHIP A4 ARCHETYPES · ALL UNLOCKED</span>
+          <h2 class="gal-headline">
+            <span class="gh-sans" data-i18n="galSans">FIVE DISTINCT</span>
+            <span class="gh-serif" data-i18n="galSerif">Typographic Souls.</span>
+          </h2>
+        </div>
+
+        <div class="gal-controls">
+          <div class="deck-lang-toggle" id="gal-lang-toggle">
+            <button type="button" class="dlt-btn active" data-g-lang="zh">🇨🇳 中文版预览</button>
+            <button type="button" class="dlt-btn" data-g-lang="en">🇬🇧 English Version</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Template Selector Bar -->
+      <div class="gal-tabs" id="gal-tabs"></div>
+
+      <!-- Showcase Split Inspector: Left Spec & CTA | Right Whole-Sheet Live A4 -->
+      <div class="gal-inspector">
+        <div class="gal-spec-card topo-dark">
+          <div class="gsc-num" id="gsc-num">01</div>
+          <div class="gsc-badge" id="gsc-badge">大厂通投 · STANDARD</div>
+          <h3 class="gsc-name" id="gsc-name">现代极简深蓝</h3>
+          <div class="gsc-name-en" id="gsc-name-en">Modern Executive Blue</div>
+          <p class="gsc-desc" id="gsc-desc"></p>
+
+          <ul class="gsc-points" id="gsc-points"></ul>
+
+          <div class="gsc-actions">
+            <a href="./studio.html?tpl=01_modern_blue" class="btn-lime-xl" id="gsc-use-btn" data-studio-link="./studio.html?tpl=01_modern_blue">
+              <span id="gsc-use-label">用「01 现代极简深蓝」开始制作</span>
+              <span class="cta-arrow">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="gal-a4-stage topo-stage" id="gal-a4-stage">
+          <div class="gal-a4-box" id="gal-a4-box">
+            <div class="gal-a4-scaler" id="gal-a4-scaler">
+              <iframe id="gal-a4-iframe" title="Template Full-Sheet A4 Showcase"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       ACT 4: ZERO-SECRET PRIVACY VAULT + API CLARITY & CLI TERMINAL
+       ======================================================================== -->
+  <section class="security-sec topo-light" id="security">
+    <div class="sec-container">
+      <div class="sec-two-col" id="cli">
+        <!-- Left: Zero-Secret Physical Boundary -->
+        <div class="vault-card topo-dark">
+          <span class="text-eyebrow">03 // PRIVACY &amp; SECURITY BOUNDARY</span>
+          <h3 class="vc-title">
+            <span data-i18n="secTitleA">物理级零密钥隔离</span>
+            <span class="vc-serif">Zero-Secret.</span>
+          </h3>
+          <p class="vc-desc" data-i18n="secDesc">
+            放心把整个 <code>~/Projects</code> 交给探针：文件系统边界处硬编码双重黑名单，任何敏感配置与私钥<strong>在目录遍历阶段直接跳过，绝不打开、绝不读入内存</strong>。
+          </p>
+
+          <div class="blocked-chips">
+            <span class="b-chip">🚫 .env / .env.*</span>
+            <span class="b-chip">🚫 *.pem / *.key / *.p12</span>
+            <span class="b-chip">🚫 ssh/ &amp; .ssh/ &amp; .aws/</span>
+            <span class="b-chip">🚫 *secret* / *token* / *mnemonic*</span>
+            <span class="b-chip">🚫 *.sqlite / *.db / cookies</span>
+            <span class="b-chip is-good">✓ 自动识别 git remote 剔除克隆库</span>
+            <span class="b-chip is-good">✓ API Key 仅存本机浏览器 localStorage</span>
+          </div>
+        </div>
+
+        <!-- Right: API Transparency + Headless CLI Terminal -->
+        <div class="cli-card">
+          <span class="sh-eyebrow-dark">04 // TRANSPARENT RUNTIME &amp; CLI</span>
+          <h3 class="cc-title" data-i18n="cliTitle">免 API 本地底座 + 极客命令行</h3>
+
+          <div class="api-matrix">
+            <div class="am-box is-free">
+              <div class="am-head" data-i18n="amFreeHead">⚡ 100% 免 API Key 离线可用</div>
+              <p data-i18n="amFreeList">本地/浏览器目录扫描 · PDF/DOCX 解析 · 免 Key 极速合成 · 示例中英秒切 · 可视化精修 · 5 套模板矢量 PDF 导出</p>
+            </div>
+            <div class="am-box is-byok">
+              <div class="am-head" data-i18n="amAiHead">✨ 可选自带模型 / 本地免费 Ollama</div>
+              <p data-i18n="amAiList">跨项目架构深度提炼重塑 · 自定义中文简历全文转化为地道硅谷/学术英文（支持 Gemini / DeepSeek / OpenAI / Ollama）</p>
+            </div>
+          </div>
+
+          <div class="terminal-box">
+            <div class="term-bar">
+              <div class="term-dots"><span></span><span></span><span></span></div>
+              <span class="term-title">bash — VibeResume CLI &amp; Studio</span>
+              <button type="button" class="term-copy" id="btn-copy-cli">📋 复制命令</button>
+            </div>
+            <pre class="term-code" id="cli-code-block"># 启动交互式双栏 A4 工作台 (http://127.0.0.1:3721)
+./run.sh
+
+# 或一行命令免 Key 批量直出全部 5 套单页矢量 A4 PDF
+node cli.mjs --dir ~/Documents/Projects --resume ./old.pdf --out ./out</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       ACT 5: SANNYII.COM UPWARD LIME GLOW & GRAND NOTCHED MATRIX FOOTER
+       ======================================================================== -->
+  <div class="footer-lime-glow" aria-hidden="true"></div>
+  <footer class="grand-footer">
+    <div class="gf-shell topo-dark">
+      <div class="gf-grid">
+        <div class="gf-col">
+          <span class="text-eyebrow gf-label">SANNYII.COM MATRIX</span>
+          <a href="https://sannyii.com" target="_blank" rel="noopener">SANNYII.COM 母舰主站 ↗</a>
+          <a href="https://c6s14.sannyii.com" target="_blank" rel="noopener">C6S14.SANNYII.COM 碳六硅十四 ↗</a>
+          <a href="https://claudebit.com" target="_blank" rel="noopener">CLAUDEBIT.COM 独立站 ↗</a>
+          <a href="./studio.html" class="is-lime" data-studio-link="./studio.html">VIBERESUME.SANNYII.COM / STUDIO →</a>
+        </div>
+
+        <div class="gf-center">
+          <div class="gfc-line" data-i18n="footLine1">保持好奇</div>
+          <div class="gfc-line is-serif">Carbon × Silicon</div>
+          <div class="gfc-line" data-i18n="footLine3">目录即活简历。</div>
+          <a href="./studio.html" class="btn-lime-xl gf-cta" data-studio-link="./studio.html">
+            <span data-i18n="footCta">进入 A4 实时工作台 (Page 2)</span>
+            <span class="cta-arrow">→</span>
+          </a>
+        </div>
+
+        <div class="gf-col is-right">
+          <span class="text-eyebrow gf-label">CHANNELS &amp; OPEN SOURCE</span>
+          <a href="https://x.com/C6S14AI" target="_blank" rel="noopener">X · @C6S14AI ↗</a>
+          <span>微信公众号 · 碳六硅十四</span>
+          <span>微信公众号 · AI 进化日志</span>
+          <span>MIT LICENSE · LOCAL-FIRST</span>
+        </div>
+      </div>
+
+      <div class="gf-legal">
+        <span>VIBERESUME.SANNYII.COM · OFFICIAL SUB-SITE OF SANNYII.COM</span>
+        <span>ZERO-SECRET READ-ONLY ENGINE</span>
+        <span><strong>© 2026 SANNYII STUDIO.</strong> ALL RIGHTS RESERVED.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./landing.mjs"></script>
+</body>
+</html>

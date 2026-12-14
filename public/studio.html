@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VibeResume · SANNYII STUDIO — 目录直出单页 A4 活简历引擎 (viberesume.sannyii.com)</title>
+  <meta
+    name="description"
+    content="SANNYII.COM 矩阵子站点 (viberesume.sannyii.com) — 零密钥只读扫描本地代码目录 × 旧简历融合 × 5 套双向自适应单页 A4 矢量简历引擎。"
+  />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preload" href="./fonts/MonaSans-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./fonts/Brier-Bold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- SANNYII Signature Neon-Lime Curtain Intro -->
+  <div class="sannyii-curtain" id="sannyii-curtain" aria-hidden="true">
+    <div class="curtain-emblem">
+      <svg class="curtain-hex" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14 20 L32 10 L50 20 L50 44 L32 54 L14 44 Z" stroke="currentColor" stroke-width="2.6"/>
+        <circle cx="32" cy="32" r="5.5" fill="currentColor"/>
+      </svg>
+      <div class="curtain-wordmark">
+        <span class="cw-serif">Vibe</span>
+        <span class="cw-sans">RESUME</span>
+      </div>
+    </div>
+    <div class="curtain-caption">VIBERESUME.SANNYII.COM · CARBON 06 × SILICON 14 · INITIALIZING A4 ENGINE</div>
+  </div>
+
+  <!-- Full-Viewport Locked App Shell (Zero Scroll Trap) -->
+  <div class="app-shell">
+    <!-- Global Sub-Site Topbar -->
+    <header class="topbar" id="global-topbar">
+      <div class="brand">
+        <a href="./" class="logo-hex" title="返回 VibeResume 产品介绍首页 (Page 1)">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 21 L32 12 L48 21 L48 43 L32 52 L16 43 Z" fill="rgba(210,255,0,0.1)" stroke="#d2ff00" stroke-width="3"/>
+            <circle cx="32" cy="32" r="5.5" fill="#d2ff00"/>
+          </svg>
+        </a>
+        <div class="wordmark-stack">
+          <a href="./" class="wordmark-row" title="返回产品介绍首页">
+            <span class="wm-serif">Vibe</span>
+            <span class="wm-sans">RESUME</span>
+          </a>
+          <div class="domain-meta">
+            <a href="./" class="parent-link" data-i18n="backLanding">← 产品首页</a>
+            <a href="https://sannyii.com" target="_blank" rel="noopener" class="parent-link" data-i18n="backMainSite">SANNYII.COM 主站 ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5-Template Instant Switcher -->
+      <nav class="tpl-switcher" id="tpl-switcher" aria-label="Resume Templates"></nav>
+
+      <!-- Actions -->
+      <div class="top-actions">
+        <button class="btn btn-ghost btn-focus-toggle" id="btn-focus-mode" title="收起/展开左侧控制台，宽屏大比例审阅整张 A4 简历">
+          <span id="btn-focus-label" data-i18n="btnFocusMode">⛶ 宽屏看纸</span>
+        </button>
+        <button class="btn btn-bilingual" id="btn-translate-resume" title="将简历全文与全部 5 套 A4 模板一键切换为英文版 / 中文版">
+          <span id="btn-translate-label">🇬🇧 一键转英文</span>
+        </button>
+        <button class="btn btn-ghost" id="btn-lang" title="切换工作台界面菜单语言 (Switch Studio UI)">UI: EN</button>
+        <button class="btn btn-ghost" id="btn-settings"><span data-i18n="btnAiSettings">⚙ AI 设置</span></button>
+        <div class="dropdown">
+          <button class="btn btn-secondary" id="btn-more-export"><span data-i18n="btnMoreExport">源码 ▾</span></button>
+          <div class="dropdown-menu" id="export-menu">
+            <button id="exp-html">📄 导出独立单页 HTML</button>
+            <button id="exp-md">📝 导出 Markdown 纯文本</button>
+            <button id="exp-json">{ } 导出 Resume JSON</button>
+            <button id="exp-print">🖨️ 浏览器原生矢量打印</button>
+          </div>
+        </div>
+        <button class="btn btn-lime" id="btn-export-pdf">
+          <span data-i18n="btnExportPdf">⬇ 导出单页 A4 PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Split Stage: Left Editorial + Controls | Right Full Whole-Sheet A4 Canvas -->
+    <div class="workspace" id="studio-workbench">
+      <!-- Left Control Column -->
+      <aside class="left-panel">
+        <!-- Sticky Tab Switcher -->
+        <div class="panel-tabs">
+          <button class="tab-btn active" data-tab="scan"><span class="tab-idx">01</span> <span data-i18n="tabScan">目录扫描与合成</span></button>
+          <button class="tab-btn" data-tab="editor"><span class="tab-idx">02</span> <span data-i18n="tabEditor">可视化精修</span></button>
+          <button class="tab-btn" data-tab="json"><span class="tab-idx">03</span> <span data-i18n="tabJson">JSON 底稿</span></button>
+        </div>
+
+        <!-- TAB 1: Compact SANNYII Editorial Masthead + Directory Scan & AI Synthesis -->
+        <div class="tab-pane active" id="pane-scan">
+          <!-- Compact Integrated SANNYII Editorial Hero + Chamfered 4-Metric HUD -->
+          <div class="sidebar-hero topo-dark">
+            <div class="sh-eyebrow">
+              <span class="pulse-lime"></span>
+              <span class="text-eyebrow" data-i18n="heroEyebrow">SANNYII.COM SUB-SITE · MIT OPEN SOURCE</span>
+            </div>
+            <h1 class="sh-title">
+              <span class="sh-sans" data-i18n="heroTitle1">PROJECTS TO</span>
+              <span class="sh-serif" data-i18n="heroTitle2">Single-Page</span>
+              <span class="sh-cn" data-i18n="heroTitle4">A4 引擎</span>
+            </h1>
+            <p class="sh-lead" data-i18n="heroLead">
+              只读扫描本地 <code>~/Projects</code>（物理隔离 <code>.env</code> 与私钥、自动剔除克隆库），融合旧简历一键直出 <strong>5 套满版单页 A4</strong>。
+            </p>
+            <div class="sh-hud">
+              <svg class="sh-hud-svg" viewBox="0 0 400 58" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 1H310L322 11H394C396.8 11 399 13.2 399 16V52C399 54.8 396.8 57 394 57H6C3.2 57 1 54.8 1 52V6C1 3.2 3.2 1 6 1Z" stroke="currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <div class="sh-hud-item"><span class="v">05</span><span class="l" data-i18n="hudShort1">免费模板</span></div>
+              <div class="sh-hud-item"><span class="v is-lime">0%</span><span class="l" data-i18n="hudShort2">密钥外泄</span></div>
+              <div class="sh-hud-item"><span class="v">A4</span><span class="l" data-i18n="hudShort3">严锁单页</span></div>
+              <div class="sh-hud-item"><span class="v is-serif">Zh⇄En</span><span class="l" data-i18n="hudShort4">双语秒切</span></div>
+            </div>
+          </div>
+
+          <!-- Step 1: Project Directories -->
+          <div class="card-block">
+            <div class="block-head">
+              <span class="step-num">01</span>
+              <span class="block-title" data-i18n="step1Title">扫描本地 Projects 项目目录</span>
+              <span class="mode-pill" id="runtime-mode-pill">检测环境中...</span>
+            </div>
+
+            <div class="path-input-group" id="local-scan-box">
+              <input
+                type="text"
+                id="input-dir-path"
+                class="input"
+                placeholder="输入本机项目根目录，如 ~/Documents/Projects"
+              />
+              <button class="btn btn-olive-accent" id="btn-scan-path" data-i18n="btnScanPath">🔍 扫描路径</button>
+            </div>
+
+            <div class="web-picker-row">
+              <button class="btn btn-outline-full" id="btn-web-picker">
+                <span data-i18n="btnWebPicker">📁 浏览器授权选本地文件夹（Web 沙箱模式，公网通用）</span>
+              </button>
+            </div>
+
+            <!-- Discovered Projects List -->
+            <div id="scan-result-area" class="scan-result-area hidden">
+              <div class="scan-summary-bar">
+                <span id="scan-summary-text">已发现 0 个项目</span>
+                <div class="scan-mini-actions">
+                  <button class="link-btn" id="btn-select-orig">仅选原创</button>
+                  <button class="link-btn" id="btn-select-none">清空</button>
+                </div>
+              </div>
+              <div class="project-checklist" id="project-checklist"></div>
+              <details class="skipped-details" id="skipped-box">
+                <summary id="skipped-summary">已安全跳过 0 个空目录/敏感目录</summary>
+                <div class="skipped-list" id="skipped-list"></div>
+              </details>
+            </div>
+          </div>
+
+          <!-- Step 2: Base Resume Upload -->
+          <div class="card-block">
+            <div class="block-head">
+              <span class="step-num">02</span>
+              <span class="block-title" data-i18n="step2Title">导入旧简历底座（保留学历与工作履历）</span>
+            </div>
+            <label class="upload-dropzone" id="resume-dropzone">
+              <input type="file" id="file-resume" accept=".pdf,.docx,.md,.txt,.json" hidden />
+              <div class="drop-title" id="upload-status-title" data-i18n="dropTitle">点击上传旧简历（PDF / Word .docx / Markdown / JSON）</div>
+              <div class="drop-sub" data-i18n="dropSub">本地提取不上传云端，也可直接在下方粘贴旧简历文本</div>
+            </label>
+            <textarea
+              id="textarea-old-resume"
+              class="textarea"
+              rows="2"
+              placeholder="或在此直接粘贴旧简历纯文本 / Markdown（包含姓名、联系方式、学历、过往工作经历）..."
+            ></textarea>
+          </div>
+
+          <!-- Step 3: Target Role & Generate -->
+          <div class="card-block">
+            <div class="block-head">
+              <span class="step-num">03</span>
+              <span class="block-title" data-i18n="step3Title">一键融合重塑单页 A4 简历</span>
+            </div>
+            <input
+              type="text"
+              id="input-target-role"
+              class="input"
+              placeholder="可选目标岗位侧重：如 AI 原生产品经理 / AI 全栈工程师 / 独立开发者"
+            />
+            <input
+              type="text"
+              id="input-custom-prompt"
+              class="input"
+              style="margin-top:4px;"
+              placeholder="可选附加指令：如 突出商业化闭环与多模态工程能力"
+            />
+            <div class="gen-btn-row">
+              <button class="btn btn-secondary" id="btn-compose-fast" title="无需配置 API Key，毫秒级提取项目 README 与旧简历合成">
+                <span data-i18n="btnFastCompose">⚡ 免 Key 极速融合</span>
+              </button>
+              <button class="btn btn-lime" id="btn-synthesize-ai">
+                <span data-i18n="btnAiSynthesize">✨ AI 深度重塑简历</span>
+              </button>
+            </div>
+            <button class="btn btn-bilingual-full" id="btn-translate-step3" type="button">
+              <span id="btn-translate-step3-label">🇬🇧 一键转英文简历（中 ↔ 英双语无损互切）</span>
+            </button>
+            <div class="status-toast hidden" id="status-toast"></div>
+          </div>
+
+          <!-- Compact SANNYII.COM Matrix Links Card -->
+          <div class="matrix-mini-footer">
+            <div class="mmf-links">
+              <a href="https://sannyii.com" target="_blank" rel="noopener">SANNYII.COM 主站 ↗</a>
+              <a href="https://c6s14.sannyii.com" target="_blank" rel="noopener">C6·Si14 碳六硅十四 ↗</a>
+              <a href="https://claudebit.com" target="_blank" rel="noopener">CLAUDEBIT.COM ↗</a>
+              <a href="https://x.com/C6S14AI" target="_blank" rel="noopener">X @C6S14AI ↗</a>
+            </div>
+            <div class="mmf-copy">© 2026 SANNYII STUDIO · CARBON 06 × SILICON 14 · MIT LICENSE</div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Live Visual Editor -->
+        <div class="tab-pane" id="pane-editor">
+          <div class="editor-section">
+            <div class="ed-title">基本信息与核心综述</div>
+            <div class="ed-grid-2">
+              <div><label class="ed-label">姓名</label><input class="input ed-bind" data-path="basics.name" /></div>
+              <div><label class="ed-label">英文/拼音</label><input class="input ed-bind" data-path="basics.nameEn" /></div>
+            </div>
+            <div><label class="ed-label">核心头衔定位（Tagline）</label><input class="input ed-bind" data-path="basics.tagline" /></div>
+            <div class="ed-grid-2">
+              <div><label class="ed-label">城市</label><input class="input ed-bind" data-path="basics.location" /></div>
+              <div><label class="ed-label">电话</label><input class="input ed-bind" data-path="basics.phone" /></div>
+            </div>
+            <div class="ed-grid-2">
+              <div><label class="ed-label">邮箱</label><input class="input ed-bind" data-path="basics.email" /></div>
+              <div><label class="ed-label">GitHub / 主页</label><input class="input ed-bind" data-path="basics.github" /></div>
+            </div>
+            <div>
+              <label class="ed-label">复合竞争力综述（支持 **加粗**）</label>
+              <textarea class="textarea ed-bind" rows="3" data-path="basics.summary"></textarea>
+            </div>
+          </div>
+
+          <div class="editor-section">
+            <div class="ed-title-row">
+              <span class="ed-title">项目矩阵卡片（建议 6–8 张双数对齐）</span>
+              <button class="link-btn" id="btn-add-proj">+ 新增卡片</button>
+            </div>
+            <div id="editor-projects-list" class="ed-cards-container"></div>
+          </div>
+
+          <div class="editor-section">
+            <div class="ed-title-row">
+              <span class="ed-title">工作经验</span>
+              <button class="link-btn" id="btn-add-exp">+ 新增经历</button>
+            </div>
+            <div id="editor-exp-list" class="ed-cards-container"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Raw JSON Schema -->
+        <div class="tab-pane" id="pane-json">
+          <div class="json-toolbar">
+            <button class="btn btn-lime btn-sm" id="btn-apply-json">✔ 应用 JSON 修改</button>
+            <button class="btn btn-ghost btn-sm" id="btn-copy-json">📋 复制 JSON</button>
+            <button class="btn btn-ghost btn-sm" id="btn-reset-demo">↺ 恢复开源示例数据</button>
+          </div>
+          <textarea id="textarea-json" class="json-editor" spellcheck="false"></textarea>
+        </div>
+      </aside>
+
+      <!-- Right Full-Height Single-Page A4 Drafting Stage (Whole Sheet Always Visible by Default) -->
+      <main class="preview-stage topo-stage">
+        <div class="stage-toolbar">
+          <div class="tpl-meta-info">
+            <span class="tpl-active-badge" id="tpl-active-badge">01 · 大厂通投</span>
+            <span class="tpl-active-desc" id="tpl-active-desc">经典海军蓝低饱和点缀 + 均衡单页满版结构</span>
+          </div>
+          <div class="zoom-controls">
+            <span class="a4-guar-pill">● 210×297MM A4 整页预览</span>
+            <button class="zoom-btn active" data-zoom="fit" id="btn-zoom-fit">整页自适应</button>
+            <button class="zoom-btn" data-zoom="0.8">80%</button>
+            <button class="zoom-btn" data-zoom="1">100%</button>
+            <button class="zoom-btn" data-zoom="1.15">115%</button>
+          </div>
+        </div>
+
+        <div class="a4-viewport" id="a4-viewport">
+          <div class="a4-frame-box" id="a4-frame-box">
+            <div class="a4-scaler" id="a4-scaler">
+              <iframe id="a4-iframe" title="Single-Page A4 Live Preview"></iframe>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Bottom Slim 24px SANNYII Kinetic Marquee Ticker -->
+    <footer class="kinetic-ticker" aria-hidden="true">
+      <div class="kinetic-track">
+        <span>VIBERESUME.SANNYII.COM</span><i class="sep-star">✦</i>
+        <span class="serif-accent">Carbon 06 × Silicon 14</span><i class="sep-star">✦</i>
+        <span>ZERO-SECRET DIRECTORY SCANNER</span><i class="sep-star">✦</i>
+        <span class="serif-accent">5 Adaptive Single-Page A4 Styles</span><i class="sep-star">✦</i>
+        <span>1-CLICK SILICON VALLEY ENGLISH</span><i class="sep-star">✦</i>
+        <span class="serif-accent">SANNYII STUDIO MATRIX</span><i class="sep-star">✦</i>
+        <span>VIBERESUME.SANNYII.COM</span><i class="sep-star">✦</i>
+        <span class="serif-accent">Carbon 06 × Silicon 14</span><i class="sep-star">✦</i>
+        <span>ZERO-SECRET DIRECTORY SCANNER</span><i class="sep-star">✦</i>
+        <span class="serif-accent">5 Adaptive Single-Page A4 Styles</span><i class="sep-star">✦</i>
+        <span>1-CLICK SILICON VALLEY ENGLISH</span><i class="sep-star">✦</i>
+        <span class="serif-accent">SANNYII STUDIO MATRIX</span><i class="sep-star">✦</i>
+      </div>
+    </footer>
+  </div>
+
+  <!-- AI Provider Settings Modal -->
+  <div class="modal-backdrop hidden" id="settings-modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>⚙ AI 模型配置（仅保存在你的本地浏览器）</h3>
+        <button class="icon-close" id="btn-close-settings">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="ed-label">接口协议类型</label>
+        <select id="cfg-provider" class="input">
+          <option value="gemini">Google Gemini 官方协议（推荐 gemini-2.5-flash）</option>
+          <option value="openai">OpenAI 兼容协议（DeepSeek / OpenAI / xAI / OpenRouter / 本地 Ollama）</option>
+        </select>
+
+        <div id="cfg-openai-url-wrap" style="margin-top:10px;">
+          <label class="ed-label">Base URL（OpenAI 兼容接口地址）</label>
+          <input type="text" id="cfg-base-url" class="input" placeholder="https://api.deepseek.com/v1 或 http://127.0.0.1:11434/v1" />
+        </div>
+
+        <div style="margin-top:10px;">
+          <label class="ed-label">模型名称（Model ID）</label>
+          <input type="text" id="cfg-model" class="input" placeholder="gemini-2.5-flash 或 deepseek-chat" />
+        </div>
+
+        <div style="margin-top:10px;">
+          <label class="ed-label">API Key（本地 Ollama 可留空；本机 .env 已配也可留空）</label>
+          <input type="password" id="cfg-api-key" class="input" placeholder="粘贴你的 API Key（仅存于本机 localStorage，绝不上传第三方）" />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" id="btn-cancel-settings">取消</button>
+        <button class="btn btn-lime" id="btn-save-settings">保存配置</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
